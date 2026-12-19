@@ -14,6 +14,10 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, get_object_or_404
 
 from .models import Product, CustomerLead, ChatLog
+from django.contrib import messages
+from django.shortcuts import redirect
+from django.views.decorators.http import require_POST
+from .forms import ProductForm
 
 
 load_dotenv()
@@ -351,3 +355,51 @@ def owner_dashboard(request):
             "out_of_stock_products": out_of_stock_products,
         },
     )
+    
+@login_required(login_url="/admin/login/")
+def add_product(request):
+    if request.method == "POST":
+        form = ProductForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Product added successfully!")
+            return redirect("owner_dashboard")
+    else:
+        form = ProductForm()
+
+    return render(request, "shop/product_form.html", {
+        "form": form,
+        "page_title": "Add Product",
+    })
+
+
+@login_required(login_url="/admin/login/")
+def edit_product(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+
+    if request.method == "POST":
+        form = ProductForm(request.POST, instance=product)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Product updated successfully!")
+            return redirect("owner_dashboard")
+    else:
+        form = ProductForm(instance=product)
+
+    return render(request, "shop/product_form.html", {
+        "form": form,
+        "page_title": "Edit Product",
+    })
+
+
+@login_required(login_url="/admin/login/")
+@require_POST
+def delete_product(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+    product.delete()
+
+    messages.success(request, "Product deleted successfully!")
+    return redirect("owner_dashboard")
+

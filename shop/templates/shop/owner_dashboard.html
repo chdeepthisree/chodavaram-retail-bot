@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +8,9 @@
     <title>Shop Owner Dashboard</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -22,8 +25,15 @@
             padding: 22px 28px;
         }
 
-        header h1 { margin: 0 0 6px; font-size: 24px; }
-        header p { margin: 0; color: #d5e5dd; }
+        header h1 {
+            margin: 0 0 6px;
+            font-size: 24px;
+        }
+
+        header p {
+            margin: 0;
+            color: #d5e5dd;
+        }
 
         .inventory {
             max-width: 1400px;
@@ -57,8 +67,13 @@
             font-weight: bold;
         }
 
-        .low-card { border-left-color: #e6a23c; }
-        .out-card { border-left-color: #dc4545; }
+        .low-card {
+            border-left-color: #e6a23c;
+        }
+
+        .out-card {
+            border-left-color: #dc4545;
+        }
 
         .inventory-panels {
             display: grid;
@@ -67,7 +82,8 @@
             margin-bottom: 20px;
         }
 
-        .inventory-panel {
+        .inventory-panel,
+        .panel {
             background: white;
             border-radius: 12px;
             padding: 20px;
@@ -75,7 +91,11 @@
             min-width: 0;
         }
 
-        .inventory-panel h2 { margin-top: 0; font-size: 18px; }
+        .inventory-panel h2,
+        .panel h2 {
+            margin-top: 0;
+            font-size: 18px;
+        }
 
         .product-row {
             display: flex;
@@ -86,9 +106,14 @@
             border-bottom: 1px solid #edf0f4;
         }
 
-        .product-row:last-child { border-bottom: none; }
+        .product-row:last-child {
+            border-bottom: none;
+        }
 
-        .product-name { font-weight: bold; overflow-wrap: anywhere; }
+        .product-name {
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
 
         .stock-badge {
             display: inline-block;
@@ -99,8 +124,15 @@
             white-space: nowrap;
         }
 
-        .low-badge { background: #fff0d6; color: #8a5700; }
-        .out-badge { background: #fde5e5; color: #a51f1f; }
+        .low-badge {
+            background: #fff0d6;
+            color: #8a5700;
+        }
+
+        .out-badge {
+            background: #fde5e5;
+            color: #a51f1f;
+        }
 
         .container {
             display: grid;
@@ -110,16 +142,6 @@
             max-width: 1400px;
             margin: auto;
         }
-
-        .panel {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 2px 10px #172b3b0d;
-            min-width: 0;
-        }
-
-        h2 { margin-top: 0; font-size: 18px; }
 
         .customer {
             display: block;
@@ -132,11 +154,15 @@
             overflow-wrap: anywhere;
         }
 
-        .customer:hover, .customer.active {
+        .customer:hover,
+        .customer.active {
             background: #e0f2e9;
         }
 
-        .muted { color: #687385; font-size: 13px; }
+        .muted {
+            color: #687385;
+            font-size: 13px;
+        }
 
         .messages {
             display: flex;
@@ -152,7 +178,9 @@
             white-space: pre-wrap;
         }
 
-        .message p { margin: 6px 0; }
+        .message p {
+            margin: 6px 0;
+        }
 
         .user {
             background: #e9edf3;
@@ -177,140 +205,684 @@
             border-radius: 8px;
         }
 
+        /* Inventory management */
+
+        .management-section {
+            max-width: 1400px;
+            margin: 0 auto 24px;
+            padding: 0 24px;
+        }
+
+        .management-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px #172b3b0d;
+            margin-bottom: 20px;
+        }
+
+        .management-panel h2 {
+            margin-top: 0;
+        }
+
+        .product-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: 2px solid #b6d8c7;
+            border-color: #173b32;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-checkbox input {
+            width: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .btn-add {
+            background: #173b32;
+            color: white;
+            margin-top: 5px;
+        }
+
+        .btn-edit {
+            background: #e0f2e9;
+            color: #173b32;
+        }
+
+        .btn-delete {
+            background: #fde5e5;
+            color: #a51f1f;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .product-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .product-table th,
+        .product-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f4;
+            vertical-align: middle;
+        }
+
+        .product-table th {
+            background: #f4f6f9;
+            font-size: 13px;
+        }
+
+        .product-table input,
+        .product-table select,
+        .product-table textarea {
+            width: 100%;
+            min-width: 90px;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .product-table textarea {
+            min-width: 150px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .message-alert {
+            padding: 12px 16px;
+            margin: 0 0 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .success-alert {
+            background: #dff5e6;
+            color: #17613b;
+        }
+
+        .error-alert {
+            background: #fde5e5;
+            color: #a51f1f;
+        }
+
         @media (max-width: 700px) {
-            .inventory { padding: 0 12px; margin-top: 12px; }
-            .summary { grid-template-columns: 1fr; gap: 10px; }
-            .inventory-panels { grid-template-columns: 1fr; gap: 12px; }
-            .container { grid-template-columns: 1fr; padding: 0 12px 12px; }
-            .message { max-width: 95%; }
-            header { padding: 18px; }
+            .inventory,
+            .management-section {
+                padding: 0 12px;
+                margin-top: 12px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .inventory-panels {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                padding: 0 12px 12px;
+            }
+
+            .message {
+                max-width: 95%;
+            }
+
+            header {
+                padding: 18px;
+            }
+
+            .product-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
         }
     </style>
 </head>
 
 <body>
-    <header>
-        <h1>Shop Owner Dashboard</h1>
-        <p>WhatsApp customer messages and inventory management</p>
-    </header>
 
-    <main>
-        <!-- Inventory summary -->
-        <section class="inventory">
-            <div class="summary">
-                <div class="stat-card">
-                    <h3>Total Products</h3>
-                    <div class="stat-number">{{ total_products }}</div>
-                </div>
+<header>
+    <h1>Shop Owner Dashboard</h1>
+    <p>WhatsApp customer messages and inventory management</p>
+</header>
 
-                <div class="stat-card low-card">
-                    <h3>Low Stock Products</h3>
-                    <div class="stat-number">{{ low_stock_products|length }}</div>
-                </div>
+<main>
 
-                <div class="stat-card out-card">
-                    <h3>Out of Stock Products</h3>
-                    <div class="stat-number">{{ out_of_stock_products|length }}</div>
+    <!-- Inventory summary and alerts -->
+
+    <section class="inventory">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message-alert {% if message.tags == 'success' %}success-alert{% else %}error-alert{% endif %}">
+                    {{ message }}
                 </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="summary">
+
+            <div class="stat-card">
+                <h3>Total Products</h3>
+                <div class="stat-number">{{ total_products }}</div>
             </div>
 
-            <div class="inventory-panels">
-                <section class="inventory-panel">
-                    <h2>⚠️ Low Stock Alerts</h2>
-
-                    {% for product in low_stock_products %}
-                        <div class="product-row">
-                            <div>
-                                <div class="product-name">{{ product.name }}</div>
-                                <div class="muted">Price: ₹{{ product.price }}</div>
-                            </div>
-                            <span class="stock-badge low-badge">
-                                {{ product.stock_quantity }} left
-                            </span>
-                        </div>
-                    {% empty %}
-                        <div class="empty">No low-stock products right now.</div>
-                    {% endfor %}
-                </section>
-
-                <section class="inventory-panel">
-                    <h2>Out of Stock</h2>
-
-                    {% for product in out_of_stock_products %}
-                        <div class="product-row">
-                            <div>
-                                <div class="product-name">{{ product.name }}</div>
-                                <div class="muted">Price: ₹{{ product.price }}</div>
-                            </div>
-                            <span class="stock-badge out-badge">
-                                Out of stock
-                            </span>
-                        </div>
-                    {% empty %}
-                        <div class="empty">No out-of-stock products right now.</div>
-                    {% endfor %}
-                </section>
+            <div class="stat-card low-card">
+                <h3>Low Stock Products</h3>
+                <div class="stat-number">{{ low_stock_products|length }}</div>
             </div>
-        </section>
 
-        <!-- Existing customer and conversation panels -->
-        <div class="container">
-            <section class="panel">
-                <h2>Customers</h2>
+            <div class="stat-card out-card">
+                <h3>Out of Stock Products</h3>
+                <div class="stat-number">{{ out_of_stock_products|length }}</div>
+            </div>
 
-                {% for customer in customers %}
-                    <a class="customer {% if selected_customer and selected_customer.pk == customer.pk %}active{% endif %}"
-                       href="?customer={{ customer.pk }}">
-                        <strong>{{ customer.name|default:"Customer" }}</strong>
-                        <div>{{ customer.phone_number }}</div>
-                        <div class="muted">
-                            Joined {{ customer.created_at|date:"d M Y" }}
+        </div>
+
+        <div class="inventory-panels">
+
+            <section class="inventory-panel">
+                <h2>⚠️ Low Stock Alerts</h2>
+
+                {% for product in low_stock_products %}
+                    <div class="product-row">
+                        <div>
+                            <div class="product-name">{{ product.name }}</div>
+                            <div class="muted">Price: ₹{{ product.price }}</div>
                         </div>
-                    </a>
+
+                        <span class="stock-badge low-badge">
+                            {{ product.stock_quantity }} left
+                        </span>
+                    </div>
                 {% empty %}
-                    <div class="empty">No customers recorded yet.</div>
+                    <div class="empty">
+                        No low-stock products right now.
+                    </div>
                 {% endfor %}
             </section>
 
-            <section class="panel">
-                {% if selected_customer %}
-                    <h2>Conversation</h2>
-                    <p class="muted">
-                        {{ selected_customer.name|default:"Customer" }}
-                        · {{ selected_customer.phone_number }}
-                    </p>
+            <section class="inventory-panel">
+                <h2>Out of Stock</h2>
 
-                    <div class="messages">
-                        {% for message in messages %}
-                            <div class="message {% if message.sender == 'USER' %}user{% elif message.sender == 'AI' %}ai{% else %}human{% endif %}">
-                                <strong>
-                                    {% if message.sender == 'USER' %}
-                                        Customer
-                                    {% elif message.sender == 'AI' %}
-                                        Bot
-                                    {% else %}
-                                        Shop Owner
-                                    {% endif %}
-                                </strong>
-                                <p>{{ message.message }}</p>
-                                <span class="muted">
-                                    {{ message.timestamp|date:"d M Y, h:i A" }}
-                                </span>
-                            </div>
-                        {% empty %}
-                            <div class="empty">
-                                No messages recorded for this customer yet.
-                            </div>
-                        {% endfor %}
+                {% for product in out_of_stock_products %}
+                    <div class="product-row">
+                        <div>
+                            <div class="product-name">{{ product.name }}</div>
+                            <div class="muted">Price: ₹{{ product.price }}</div>
+                        </div>
+
+                        <span class="stock-badge out-badge">
+                            Out of stock
+                        </span>
                     </div>
-                {% else %}
-                    <h2>Customer Conversation</h2>
+                {% empty %}
                     <div class="empty">
-                        Customer conversations will appear here when messages have been recorded.
+                        No out-of-stock products right now.
                     </div>
-                {% endif %}
+                {% endfor %}
             </section>
+
         </div>
-    </main>
+
+    </section>
+
+
+    <!-- Product management: Add product -->
+
+    <section class="management-section">
+
+        <div class="management-panel">
+
+            <h2>➕ Add New Product</h2>
+
+            <p class="muted">
+                Enter the product details to add it to your shop inventory.
+            </p>
+
+            <form method="POST" action="{% url 'owner_dashboard' %}">
+                {% csrf_token %}
+
+                <input type="hidden" name="action" value="add_product">
+
+                <div class="product-form">
+
+                    <div class="form-group">
+                        <label for="add-name">Product Name</label>
+                        <input
+                            type="text"
+                            id="add-name"
+                            name="name"
+                            placeholder="Enter product name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="add-category">Category</label>
+
+                        <select id="add-category" name="category" required>
+                            {% for value, label in product_form.fields.category.choices %}
+                                <option value="{{ value }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="add-description">Description</label>
+                        <textarea
+                            id="add-description"
+                            name="description"
+                            rows="3"
+                            placeholder="Brand, size, details, etc."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="add-price">Price (₹)</label>
+                        <input
+                            type="number"
+                            id="add-price"
+                            name="price"
+                            step="0.01"
+                            min="0"
+                            placeholder="Enter price"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="add-stock">Stock Quantity</label>
+                        <input
+                            type="number"
+                            id="add-stock"
+                            name="stock_quantity"
+                            min="0"
+                            placeholder="Enter stock quantity"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-checkbox">
+                            <input
+                                type="checkbox"
+                                name="is_available"
+                                value="on"
+                                checked
+                            >
+                            Product available for customers
+                        </label>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn btn-add">
+                            Add Product
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+
+
+        <!-- Product management: All products -->
+
+        <div class="management-panel">
+
+            <h2>📦 Manage Products</h2>
+
+            <p class="muted">
+                Edit product details, update stock or delete products.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="product-table">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Price (₹)</th>
+                            <th>Stock</th>
+                            <th>Available</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for product in products %}
+
+                            <tr>
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'owner_dashboard' %}"
+                                >
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="action"
+                                        value="edit_product"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="product_id"
+                                        value="{{ product.id }}"
+                                    >
+
+                                    <td>
+                                        <input
+                                            type="text"
+                                            name="name"
+                                            value="{{ product.name }}"
+                                            required
+                                        >
+                                    </td>
+
+                                    <td>
+                                        <select name="category" required>
+                                            {% for value, label in product_form.fields.category.choices %}
+                                                <option
+                                                    value="{{ value }}"
+                                                    {% if product.category == value %}selected{% endif %}
+                                                >
+                                                    {{ label }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </td>
+
+                                    <td>
+                                        <textarea
+                                            name="description"
+                                            rows="2"
+                                            required
+                                        >{{ product.description }}</textarea>
+                                    </td>
+
+                                    <td>
+                                        <input
+                                            type="number"
+                                            name="price"
+                                            value="{{ product.price }}"
+                                            step="0.01"
+                                            min="0"
+                                            required
+                                        >
+                                    </td>
+
+                                    <td>
+                                        <input
+                                            type="number"
+                                            name="stock_quantity"
+                                            value="{{ product.stock_quantity }}"
+                                            min="0"
+                                            required
+                                        >
+                                    </td>
+
+                                    <td>
+                                        <label class="form-checkbox">
+                                            <input
+                                                type="checkbox"
+                                                name="is_available"
+                                                {% if product.is_available %}checked{% endif %}
+                                            >
+                                            Yes
+                                        </label>
+                                    </td>
+
+                                    <td>
+                                        <div class="action-buttons">
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-edit"
+                                            >
+                                                Save Changes
+                                            </button>
+
+                                        </div>
+                                    </td>
+
+                                </form>
+
+                            </tr>
+
+                            <tr>
+                                <td colspan="7">
+                                    <form
+                                        method="POST"
+                                        action="{% url 'owner_dashboard' %}"
+                                        onsubmit="return confirm('Are you sure you want to delete this product?');"
+                                    >
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="hidden"
+                                            name="action"
+                                            value="delete_product"
+                                        >
+
+                                        <input
+                                            type="hidden"
+                                            name="product_id"
+                                            value="{{ product.id }}"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="btn btn-delete"
+                                        >
+                                            Delete {{ product.name }}
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="7">
+                                    <div class="empty">
+                                        No products found. Add your first product above.
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Existing customer and conversation panels -->
+
+    <div class="container">
+
+        <section class="panel">
+
+            <h2>Customers</h2>
+
+            {% for customer in customers %}
+
+                <a
+                    class="customer {% if selected_customer and selected_customer.pk == customer.pk %}active{% endif %}"
+                    href="?customer={{ customer.pk }}"
+                >
+
+                    <strong>
+                        {{ customer.name|default:"Customer" }}
+                    </strong>
+
+                    <div>{{ customer.phone_number }}</div>
+
+                    <div class="muted">
+                        Joined {{ customer.created_at|date:"d M Y" }}
+                    </div>
+
+                </a>
+
+            {% empty %}
+
+                <div class="empty">
+                    No customers recorded yet.
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <section class="panel">
+
+            {% if selected_customer %}
+
+                <h2>Conversation</h2>
+
+                <p class="muted">
+                    {{ selected_customer.name|default:"Customer" }}
+                    · {{ selected_customer.phone_number }}
+                </p>
+
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <div class="message {% if message.sender == 'USER' %}user{% elif message.sender == 'AI' %}ai{% else %}human{% endif %}">
+
+                            <strong>
+                                {% if message.sender == 'USER' %}
+                                    Customer
+                                {% elif message.sender == 'AI' %}
+                                    Bot
+                                {% else %}
+                                    Shop Owner
+                                {% endif %}
+                            </strong>
+
+                            <p>{{ message.message }}</p>
+
+                            <span class="muted">
+                                {{ message.timestamp|date:"d M Y, h:i A" }}
+                            </span>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="empty">
+                            No messages recorded for this customer yet.
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <h2>Customer Conversation</h2>
+
+                <div class="empty">
+                    Customer conversations will appear here when messages have been recorded.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</main>
+
 </body>
 </html>
+

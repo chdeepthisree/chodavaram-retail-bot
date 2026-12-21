@@ -14,6 +14,10 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, get_object_or_404
 
 from .models import Product, CustomerLead, ChatLog
+from django.contrib import messages
+from django.shortcuts import redirect
+from django.views.decorators.http import require_POST
+from .forms import ProductForm
 
 
 load_dotenv()
@@ -302,42 +306,61 @@ def whatsapp_bot_webhook(request):
         status=405,
     )
 
-
 @login_required(login_url="/admin/login/")
 def owner_dashboard(request):
-    # Existing customer and chat information.
-    customers = CustomerLead.objects.order_by("-created_at")
+    # Handle inventory actions
+    if request.method == "POST":
+        action = request.POST.get("action")
 
+        if action == "add_product":
+            form = ProductForm(request.POST)
+
+            if form.is_valid():
+                form.save()
+                messages.success(request, "Product added successfully!")
+                return redirect("owner_dashboard")
+
+            messages.error(request, "Please correct the product details.")
+
+        elif action == "edit_product":
+            product_id = request.POST.get("product_id")
+            product = get_object_or_404(Product, pk=product_id)
+            form = ProductForm(request.POST, instance=product)
+
+            if form.is_valid():
+                form.save()
+                messages.success(request, "Product updated successfully!")
+                return redirect("owner_dashboard")
+
+            messages.error(request, "Please correct the product details.")
+
+        elif action == "delete_product":
+            product_id = request.POST.get("product_id")
+            product = get_object_or_404(Product, pk=product_id)
+            product.delete()
+            messages.success(request, "Product deleted successfully!")
+            return redirect("owner_dashboard")
+
+    # Existing customer and chat information
+    customers = CustomerLead.objects.order_by("-created_at")
     customer_id = request.GET.get("customer")
 
     if customer_id:
         selected_customer = get_object_or_404(
-            CustomerLead,
-            pk=customer_id,
+            CustomerLead, pk=customer_id
         )
     else:
         selected_customer = customers.first()
 
     if selected_customer:
-        messages = ChatLog.objects.filter(
+        chat_messages = ChatLog.objects.filter(
             customer=selected_customer
         ).order_by("timestamp")
     else:
-        messages = ChatLog.objects.none()
+        chat_messages = ChatLog.objects.none()
 
-    # New inventory information for the owner dashboard.
-    products = Product.objects.all()
-
-    total_products = products.count()
-
-    low_stock_products = products.filter(
-        stock_quantity__gt=0,
-        stock_quantity__lte=5,
-    ).order_by("stock_quantity", "name")
-
-    out_of_stock_products = products.filter(
-        stock_quantity=0,
-    ).order_by("name")
+    # Inventory information
+    products = Product.objects.all().order_by("name")
 
     return render(
         request,
@@ -345,9 +368,27 @@ def owner_dashboard(request):
         {
             "customers": customers,
             "selected_customer": selected_customer,
-            "messages": messages,
-            "total_products": total_products,
-            "low_stock_products": low_stock_products,
-            "out_of_stock_products": out_of_stock_products,
+            "messages": chat_messages,
+            "products": products,
+            "total_products": products.count(),
+            "low_stock_products": products.filter(
+                stock_quantity__gt=0,
+                stock_quantity__lte=5,
+            ).order_by("stock_quantity", "name"),
+            "out_of_stock_products": products.filter(
+                stock_quantity=0,
+            ).order_by("name"),
+            "product_form": ProductForm(),
         },
     )
+
+
+
+
+
+            
+
+       
+
+
+

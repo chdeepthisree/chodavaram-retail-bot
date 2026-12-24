@@ -368,7 +368,7 @@ def owner_dashboard(request):
         {
             "customers": customers,
             "selected_customer": selected_customer,
-            "messages": chat_messages,
+            "chat_messages": chat_messages,
             "products": products,
             "total_products": products.count(),
             "low_stock_products": products.filter(

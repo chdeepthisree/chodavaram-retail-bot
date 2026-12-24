@@ -835,7 +835,7 @@
 
                 <div class="messages">
 
-                    {% for message in messages %}
+                    {% for message in chat_messages %}
 
                         <div class="message {% if message.sender == 'USER' %}user{% elif message.sender == 'AI' %}ai{% else %}human{% endif %}">
 
